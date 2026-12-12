@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>JD SHOP | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>JD SHOP | ADMIN 🎄</h2>
+</header>
+
+<main class="shop">
+
+    <section id="login-section">
+        <h2>JD SHOP Admin Login</h2>
+        <input id="email" type="email" placeholder="Admin email">
+        <input id="password" type="password" placeholder="Password">
+        <button id="login-button">Login</button>
+        <p id="login-message"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+
+        <h2>Add New Product</h2>
+
+        <input id="product-name" placeholder="Product name">
+        <input id="product-price" type="number" placeholder="Price in Naira">
+        <textarea id="product-description" placeholder="Description"></textarea>
+
+        <label>Product Image</label>
+        <input id="product-image" type="file" accept="image/*">
+
+        <label>Product Video (Optional)</label>
+        <input id="product-video" type="file" accept="video/*">
+
+        <button id="add-product-button">Add Product</button>
+        <p id="product-message"></p>
+
+        <hr>
+
+        <section id="edit-section" hidden>
+            <h2>Edit Product ✏️</h2>
+
+            <input id="edit-product-id" type="hidden">
+
+            <input id="edit-product-name" placeholder="Product name">
+            <input id="edit-product-price" type="number" placeholder="Price in Naira">
+            <textarea id="edit-product-description" placeholder="Description"></textarea>
+
+            <label>Replace Image (Optional)</label>
+            <input id="edit-product-image" type="file" accept="image/*">
+
+            <label>Replace Video (Optional)</label>
+            <input id="edit-product-video" type="file" accept="video/*">
+
+            <button id="save-edit-button">Save Changes</button>
+            <button id="cancel-edit-button" type="button">Cancel</button>
+
+            <p id="edit-message"></p>
+        </section>
+
+        <hr>
+
+        <h2>Customer Orders 📦</h2>
+        <button id="refresh-orders-button">Refresh Orders</button>
+        <div id="orders-list">Loading orders...</div>
+
+        <hr>
+
+        <h2>Customer Reviews ⭐</h2>
+        <button id="refresh-reviews-button">Refresh Reviews</button>
+        <div id="reviews-list">Loading reviews...</div>
+
+        <hr>
+
+        <h2>Your Products</h2>
+        <div id="product-list"></div>
+
+        <button id="logout-button">Logout</button>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
