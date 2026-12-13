@@ -5,9 +5,11 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_B_hmDM558ksfncXf2ZomfA_2dSMzHbb
 const { createClient } = supabase;
 const client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const loginSection = document.getElementById("login-section");
-const dashboard = document.getElementById("dashboard");
-const loginMessage = document.getElementById("login-message");
+const $ = id => document.getElementById(id);
+
+const loginSection = $("login-section");
+const dashboard = $("dashboard");
+const loginMessage = $("login-message");
 
 // VERIFY ADMIN
 async function verifyAdmin() {
@@ -45,15 +47,17 @@ async function showDashboard() {
     loginSection.hidden = true;
     dashboard.hidden = false;
 
-    await loadProducts();
-    await loadOrders();
-    await loadReviews();
+    await Promise.all([
+        loadProducts(),
+        loadOrders(),
+        loadReviews()
+    ]);
 }
 
 // LOGIN
-document.getElementById("login-button").onclick = async () => {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+$("login-button").onclick = async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
 
     if (!email || !password) {
         loginMessage.textContent = "Enter email and password.";
@@ -62,7 +66,10 @@ document.getElementById("login-button").onclick = async () => {
 
     loginMessage.textContent = "Logging in...";
 
-    const { error } = await client.auth.signInWithPassword({ email, password });
+    const { error } = await client.auth.signInWithPassword({
+        email,
+        password
+    });
 
     if (error) {
         loginMessage.textContent = error.message;
@@ -73,14 +80,14 @@ document.getElementById("login-button").onclick = async () => {
 };
 
 // LOGOUT
-document.getElementById("logout-button").onclick = async () => {
+$("logout-button").onclick = async () => {
     await client.auth.signOut();
     dashboard.hidden = true;
     loginSection.hidden = false;
     loginMessage.textContent = "Logged out.";
 };
 
-// FILE UPLOAD HELPER
+// UPLOAD FILE
 async function uploadProductFile(bucket, file, userId) {
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
     const path = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
@@ -97,17 +104,17 @@ async function uploadProductFile(bucket, file, userId) {
 }
 
 // ADD PRODUCT
-document.getElementById("add-product-button").onclick = async () => {
-    const name = document.getElementById("product-name").value.trim();
-    const priceInput = document.getElementById("product-price").value.trim();
+$("add-product-button").onclick = async () => {
+    const name = $("product-name").value.trim();
+    const priceInput = $("product-price").value.trim();
     const price = Number(priceInput);
-    const description = document.getElementById("product-description").value.trim();
+    const description = $("product-description").value.trim();
 
-    const imageFile = document.getElementById("product-image").files[0];
-    const videoFile = document.getElementById("product-video").files[0];
+    const imageFile = $("product-image").files[0];
+    const videoFile = $("product-video").files[0];
 
-    const message = document.getElementById("product-message");
-    const button = document.getElementById("add-product-button");
+    const message = $("product-message");
+    const button = $("add-product-button");
 
     if (!name || !priceInput || !Number.isFinite(price) || price <= 0) {
         message.textContent = "Enter a product name and valid price.";
@@ -120,12 +127,12 @@ document.getElementById("add-product-button").onclick = async () => {
     }
 
     if (imageFile && !imageFile.type.startsWith("image/")) {
-        message.textContent = "Please select a valid image.";
+        message.textContent = "Choose a valid image.";
         return;
     }
 
     if (videoFile && !videoFile.type.startsWith("video/")) {
-        message.textContent = "Please select a valid video.";
+        message.textContent = "Choose a valid video.";
         return;
     }
 
@@ -135,14 +142,12 @@ document.getElementById("add-product-button").onclick = async () => {
     }
 
     button.disabled = true;
-    message.textContent = "Uploading product...";
 
     let imagePath = null;
     let videoPath = null;
 
     try {
         const { data: { user }, error: userError } = await client.auth.getUser();
-
         if (userError || !user) throw new Error("Please log in again.");
 
         let imageUrl = null;
@@ -164,27 +169,25 @@ document.getElementById("add-product-button").onclick = async () => {
 
         message.textContent = "Saving product...";
 
-        const { error: insertError } = await client
-            .from("products")
-            .insert({
-                name,
-                price,
-                description,
-                image_url: imageUrl,
-                image_path: imagePath,
-                video_url: videoUrl,
-                video_path: videoPath
-            });
+        const { error } = await client.from("products").insert({
+            name,
+            price,
+            description,
+            image_url: imageUrl,
+            image_path: imagePath,
+            video_url: videoUrl,
+            video_path: videoPath
+        });
 
-        if (insertError) throw insertError;
+        if (error) throw error;
 
         message.textContent = "Product added successfully! 🎉";
 
-        document.getElementById("product-name").value = "";
-        document.getElementById("product-price").value = "";
-        document.getElementById("product-description").value = "";
-        document.getElementById("product-image").value = "";
-        document.getElementById("product-video").value = "";
+        $("product-name").value = "";
+        $("product-price").value = "";
+        $("product-description").value = "";
+        $("product-image").value = "";
+        $("product-video").value = "";
 
         await loadProducts();
 
@@ -202,7 +205,7 @@ document.getElementById("add-product-button").onclick = async () => {
 
 // LOAD PRODUCTS
 async function loadProducts() {
-    const list = document.getElementById("product-list");
+    const list = $("product-list");
     list.textContent = "Loading products...";
 
     const { data, error } = await client
@@ -217,7 +220,7 @@ async function loadProducts() {
 
     list.replaceChildren();
 
-    if (!data.length) {
+    if (!data || !data.length) {
         list.textContent = "No products added yet.";
         return;
     }
@@ -270,42 +273,40 @@ async function loadProducts() {
     });
 }
 
-// OPEN EDIT FORM
+// EDIT PRODUCT
 function editProduct(product) {
-    document.getElementById("edit-section").hidden = false;
+    $("edit-section").hidden = false;
 
-    document.getElementById("edit-product-id").value = product.id;
-    document.getElementById("edit-product-name").value = product.name;
-    document.getElementById("edit-product-price").value = product.price;
-    document.getElementById("edit-product-description").value = product.description || "";
+    $("edit-product-id").value = product.id;
+    $("edit-product-name").value = product.name;
+    $("edit-product-price").value = product.price;
+    $("edit-product-description").value = product.description || "";
 
-    document.getElementById("edit-product-image").value = "";
-    document.getElementById("edit-product-video").value = "";
-    document.getElementById("edit-message").textContent = "";
+    $("edit-product-image").value = "";
+    $("edit-product-video").value = "";
+    $("edit-message").textContent = "";
 
-    document.getElementById("edit-section").scrollIntoView({
-        behavior: "smooth"
-    });
+    $("edit-section").scrollIntoView({ behavior: "smooth" });
 }
 
 // CANCEL EDIT
-document.getElementById("cancel-edit-button").onclick = () => {
-    document.getElementById("edit-section").hidden = true;
+$("cancel-edit-button").onclick = () => {
+    $("edit-section").hidden = true;
 };
 
-// SAVE PRODUCT EDIT
-document.getElementById("save-edit-button").onclick = async () => {
-    const id = document.getElementById("edit-product-id").value;
-    const name = document.getElementById("edit-product-name").value.trim();
-    const priceInput = document.getElementById("edit-product-price").value.trim();
+// SAVE EDIT
+$("save-edit-button").onclick = async () => {
+    const id = $("edit-product-id").value;
+    const name = $("edit-product-name").value.trim();
+    const priceInput = $("edit-product-price").value.trim();
     const price = Number(priceInput);
-    const description = document.getElementById("edit-product-description").value.trim();
+    const description = $("edit-product-description").value.trim();
 
-    const imageFile = document.getElementById("edit-product-image").files[0];
-    const videoFile = document.getElementById("edit-product-video").files[0];
+    const imageFile = $("edit-product-image").files[0];
+    const videoFile = $("edit-product-video").files[0];
 
-    const message = document.getElementById("edit-message");
-    const button = document.getElementById("save-edit-button");
+    const message = $("edit-message");
+    const button = $("save-edit-button");
 
     if (!name || !priceInput || !Number.isFinite(price) || price <= 0) {
         message.textContent = "Enter a valid product name and price.";
@@ -328,7 +329,6 @@ document.getElementById("save-edit-button").onclick = async () => {
     }
 
     button.disabled = true;
-    message.textContent = "Saving changes...";
 
     let newImagePath = null;
     let newVideoPath = null;
@@ -343,41 +343,31 @@ document.getElementById("save-edit-button").onclick = async () => {
         if (fetchError) throw fetchError;
 
         const { data: { user }, error: userError } = await client.auth.getUser();
-
         if (userError || !user) throw new Error("Please log in again.");
 
         const changes = { name, price, description };
 
         if (imageFile) {
-            message.textContent = "Uploading new image...";
-
             const uploaded = await uploadProductFile("products", imageFile, user.id);
             newImagePath = uploaded.path;
-
             changes.image_url = uploaded.url;
             changes.image_path = uploaded.path;
         }
 
         if (videoFile) {
-            message.textContent = "Uploading new video...";
-
             const uploaded = await uploadProductFile("product-videos", videoFile, user.id);
             newVideoPath = uploaded.path;
-
             changes.video_url = uploaded.url;
             changes.video_path = uploaded.path;
         }
 
-        message.textContent = "Updating product...";
-
-        const { error: updateError } = await client
+        const { error } = await client
             .from("products")
             .update(changes)
             .eq("id", id);
 
-        if (updateError) throw updateError;
+        if (error) throw error;
 
-        // Remove replaced files only after the database update succeeds.
         if (imageFile && oldProduct.image_path) {
             await client.storage.from("products").remove([oldProduct.image_path]);
         }
@@ -387,8 +377,7 @@ document.getElementById("save-edit-button").onclick = async () => {
         }
 
         message.textContent = "Product updated successfully! 🎉";
-
-        document.getElementById("edit-section").hidden = true;
+        $("edit-section").hidden = true;
 
         await loadProducts();
 
@@ -431,7 +420,7 @@ async function deleteProduct(product) {
 
 // LOAD ORDERS
 async function loadOrders() {
-    const list = document.getElementById("orders-list");
+    const list = $("orders-list");
     list.textContent = "Loading customer orders...";
 
     const { data, error } = await client
@@ -446,7 +435,7 @@ async function loadOrders() {
 
     list.replaceChildren();
 
-    if (!data.length) {
+    if (!data || !data.length) {
         list.textContent = "No customer orders yet.";
         return;
     }
@@ -459,44 +448,71 @@ async function loadOrders() {
         card.style.border = "1px solid #ccc";
 
         const heading = document.createElement("h3");
-        heading.textContent = "Order #" + order.id.slice(0, 8);
+        heading.textContent = "Order #" + String(order.id).slice(0, 8);
 
         const customer = document.createElement("p");
-        customer.textContent = "Customer: " + order.customer_name;
+        customer.textContent = "Customer: " + (order.customer_name || "");
 
         const phone = document.createElement("p");
-        phone.textContent = "Phone: " + order.customer_phone;
+        phone.textContent = "Phone: " + (order.customer_phone || "");
 
         const address = document.createElement("p");
-        address.textContent = "Address: " + order.delivery_address;
-
-        const total = document.createElement("h3");
-        total.textContent = "Total: ₦" + Number(order.total).toLocaleString();
-
-        const status = document.createElement("p");
-        status.textContent = "Status: " + order.status;
+        address.textContent = "Address: " + (order.delivery_address || "");
 
         const itemsTitle = document.createElement("h4");
         itemsTitle.textContent = "Items ordered:";
 
         card.append(heading, customer, phone, address, itemsTitle);
 
-        (order.items || []).forEach(item => {
+        (Array.isArray(order.items) ? order.items : []).forEach(item => {
             const product = document.createElement("p");
-            product.textContent = `${item.name} × ${item.quantity} — ₦${Number(item.price).toLocaleString()}`;
-            card.append(product);
+            product.textContent =
+                `${item.name} × ${item.quantity} — ₦${Number(item.price).toLocaleString()}`;
+            card.appendChild(product);
         });
 
-        card.append(total, status);
-        list.append(card);
+        const total = document.createElement("h3");
+        total.textContent = "Total: ₦" + Number(order.total).toLocaleString();
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + (order.status || "");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete Order 🗑️";
+        deleteButton.style.background = "#dc2626";
+        deleteButton.style.color = "white";
+        deleteButton.style.padding = "10px";
+        deleteButton.style.marginTop = "10px";
+        deleteButton.onclick = () => deleteOrder(order.id);
+
+        card.append(total, status, deleteButton);
+        list.appendChild(card);
     });
 }
 
-document.getElementById("refresh-orders-button").onclick = loadOrders;
+// DELETE ORDER
+async function deleteOrder(orderId) {
+    if (!confirm("Permanently delete this customer order?")) return;
+
+    const { error } = await client
+        .from("orders")
+        .delete()
+        .eq("id", orderId);
+
+    if (error) {
+        alert("Could not delete order: " + error.message);
+        return;
+    }
+
+    alert("Order deleted successfully.");
+    await loadOrders();
+}
+
+$("refresh-orders-button").onclick = loadOrders;
 
 // LOAD REVIEWS
 async function loadReviews() {
-    const list = document.getElementById("reviews-list");
+    const list = $("reviews-list");
     list.textContent = "Loading reviews...";
 
     const { data, error } = await client
@@ -511,7 +527,7 @@ async function loadReviews() {
 
     list.replaceChildren();
 
-    if (!data.length) {
+    if (!data || !data.length) {
         list.textContent = "No customer reviews yet.";
         return;
     }
@@ -527,13 +543,17 @@ async function loadReviews() {
         name.textContent = review.customer_name || "Customer";
 
         const rating = document.createElement("p");
-        rating.textContent = "Rating: " + "⭐".repeat(review.rating);
+        rating.textContent = "Rating: " + "⭐".repeat(
+            Math.max(0, Math.min(5, Number(review.rating) || 0))
+        );
 
         const content = document.createElement("p");
-        content.textContent = review.review;
+        content.textContent = review.review || "";
 
         const status = document.createElement("p");
-        status.textContent = review.approved ? "Status: Approved" : "Status: Pending approval";
+        status.textContent = review.approved
+            ? "Status: Approved"
+            : "Status: Pending approval";
 
         card.append(name, rating, content, status);
 
@@ -586,13 +606,15 @@ async function deleteReview(id) {
     await loadReviews();
 }
 
-document.getElementById("refresh-reviews-button").onclick = loadReviews;
+$("refresh-reviews-button").onclick = loadReviews;
 
 // START ADMIN
 async function startAdmin() {
     const { data: { session } } = await client.auth.getSession();
 
-    if (session) await showDashboard();
+    if (session) {
+        await showDashboard();
+    }
 }
 
 startAdmin();
