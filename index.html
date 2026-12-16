@@ -5,12 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111111">
-    <meta name="description" content="Discover stylish and affordable fashion at JD SHOP. Explore our collection and shop conveniently online.">
 
-    <meta name="google-site-verification" content="er8p3NrY5EfLUso1ENMyX5btF8fVZ48UID00MjtYi_0" />
+    <title>JD SHOP | Fashion, Clothing & Style That Speaks</title>
 
-    <title>JD SHOP | Style That Speaks</title>
+    <meta name="description" content="Discover fashion, clothing, shoes and accessories at JD SHOP. Explore our collection, get practical styling tips and shop conveniently online.">
+
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jd-shop-xi.vercel.app/">
     <link rel="stylesheet" href="style.css">
+
+    <meta name="google-site-verification" content="er8p3NrY5EfLUso1ENMyX5btF8fVZ48UID00MjtYi_0">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="JD SHOP | Style That Speaks">
+    <meta property="og:description" content="Discover your style. Define your look. Explore the JD SHOP fashion collection.">
+    <meta property="og:url" content="https://jd-shop-xi.vercel.app/">
+    <meta property="og:site_name" content="JD SHOP">
 </head>
 
 <body>
@@ -53,7 +63,8 @@
     <p>Find your next favourite style at JD SHOP.</p>
 
     <div class="shop-search">
-        <input type="search" id="product-search"
+        <input type="search"
+            id="product-search"
             placeholder="Search for clothes, shoes, bags..."
             aria-label="Search products">
     </div>
@@ -65,11 +76,17 @@
 
 <div id="product-modal" class="product-modal" hidden>
     <div class="product-modal-content">
-        <button id="close-product-modal" class="close-modal">×</button>
+        <button id="close-product-modal"
+            class="close-modal"
+            aria-label="Close product details">×</button>
 
         <img id="modal-image" alt="" hidden>
-        <video id="modal-video" controls playsinline
-            preload="metadata" hidden></video>
+
+        <video id="modal-video"
+            controls
+            playsinline
+            preload="metadata"
+            hidden></video>
 
         <h2 id="modal-name"></h2>
         <p id="modal-description"></p>
@@ -114,7 +131,8 @@
 
     <form id="review-form">
         <input id="review-name"
-            placeholder="Your name" required>
+            placeholder="Your name"
+            required>
 
         <select id="review-product" required>
             <option value="">Choose a product</option>
@@ -130,7 +148,8 @@
         </select>
 
         <textarea id="review-text"
-            placeholder="Write your review..." required></textarea>
+            placeholder="Write your review..."
+            required></textarea>
 
         <button type="submit">Submit Review</button>
     </form>
@@ -141,7 +160,7 @@
 <section class="about" id="about">
     <h2>About JD SHOP</h2>
     <p>Your destination for stylish and affordable fashion.</p>
-    <a href="about.html">Learn More About Us</a>
+    <a href="about.html">Discover More About Us</a>
 </section>
 
 <footer>

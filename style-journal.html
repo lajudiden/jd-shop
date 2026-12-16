@@ -5,49 +5,179 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111111">
-    <title>Style Journal | JD SHOP</title>
+
+    <title>JD SHOP Style Journal | Fashion Tips & Guides</title>
+
+    <meta name="description" content="Explore practical fashion tips, wardrobe inspiration, outfit ideas, online shopping advice and clothing care guides from JD SHOP.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://jd-shop-xi.vercel.app/style-journal.html">
     <link rel="stylesheet" href="style.css">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="JD SHOP Style Journal">
+    <meta property="og:description" content="Fashion ideas, practical styling advice and useful wardrobe guides.">
+    <meta property="og:url" content="https://jd-shop-xi.vercel.app/style-journal.html">
+
     <style>
-        .journal {
-            max-width: 1000px;
-            margin: 50px auto;
-            padding: 25px;
-            line-height: 1.8;
+        .journal-page {
+            background: #fff;
+            color: #222;
+            min-height: 100vh;
         }
+
+        .journal-header {
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #111;
+            color: white;
+        }
+
+        .journal-header h2 {
+            margin: 0;
+        }
+
+        .journal-header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .journal-hero {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .journal-hero h1 {
+            font-size: clamp(32px, 6vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .journal-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .journal-content {
+            max-width: 950px;
+            margin: auto;
+            padding: 55px 22px;
+        }
+
         .journal-intro {
             text-align: center;
             margin-bottom: 45px;
         }
-        .journal article {
-            padding: 25px 0;
+
+        .journal-article {
+            padding: 30px 0;
             border-bottom: 1px solid #ddd;
+            line-height: 1.9;
         }
-        .journal h2 {
-            margin-bottom: 12px;
+
+        .journal-article h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+            color: #111;
         }
-        .journal h3 {
-            margin-top: 20px;
+
+        .journal-article h3 {
+            margin-top: 22px;
+            margin-bottom: 8px;
+            color: #222;
         }
-        .journal a {
-            color: inherit;
+
+        .journal-article p {
+            color: #555;
+            margin-bottom: 14px;
+        }
+
+        .journal-cta {
+            margin-top: 45px;
+            padding: 35px 20px;
+            text-align: center;
+            background: #f3f3f3;
+            border-radius: 12px;
+        }
+
+        .journal-cta a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 25px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .journal-footer {
+            background: #111;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .journal-footer a {
+            color: white;
+            text-decoration: none;
+            margin: 8px;
+            display: inline-block;
+        }
+
+        @media (max-width: 600px) {
+            .journal-header {
+                padding: 15px 18px;
+            }
+
+            .journal-hero {
+                padding: 60px 18px;
+            }
+
+            .journal-content {
+                padding: 35px 18px;
+            }
+
+            .journal-article h2 {
+                font-size: 22px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<header>
+<div class="journal-page">
+
+<header class="journal-header">
     <h2>JD SHOP</h2>
-    <a href="index.html">Back to Shop</a>
+    <a href="index.html">← Back to Shop</a>
 </header>
 
-<main class="journal">
+<section class="journal-hero">
+    <h1>The JD Style Journal</h1>
+    <p>
+        Fashion ideas, practical styling advice and smarter
+        ways to build, enjoy and care for your wardrobe.
+    </p>
+</section>
+
+<main class="journal-content">
 
     <div class="journal-intro">
-        <h1>The JD Style Journal</h1>
-        <p>Fashion ideas, practical styling advice and smarter ways to care for your wardrobe.</p>
+        <h2>Explore Fashion & Style</h2>
+        <p>
+            Helpful guides for making everyday fashion
+            and shopping decisions easier.
+        </p>
     </div>
 
-    <article>
+    <article class="journal-article">
         <h2>1. How to Build a Versatile Wardrobe</h2>
 
         <p>
@@ -65,7 +195,7 @@
             and the occasions you regularly attend.
         </p>
 
-        <h3>Think about colour combinations</h3>
+        <h3>Experiment with colour combinations</h3>
         <p>
             Neutral colours such as black, white, grey,
             beige and navy can work well together.
@@ -73,15 +203,16 @@
             accessories or individual clothing pieces.
         </p>
 
-        <h3>Prioritise versatility</h3>
+        <h3>Choose versatile pieces</h3>
         <p>
-            Before buying something, consider at least
-            two or three ways you could wear it with
-            clothing you already own.
+            Before buying something, consider how it will
+            work with clothing you already own. Versatile
+            pieces can help you create different outfits
+            without constantly buying new items.
         </p>
     </article>
 
-    <article>
+    <article class="journal-article">
         <h2>2. How to Take Better Care of Your Clothes</h2>
 
         <p>
@@ -106,17 +237,16 @@
             clean and dry.
         </p>
 
-        <h3>Handle stains early</h3>
+        <h3>Handle stains carefully</h3>
         <p>
             Treat stains according to the fabric's care
-            instructions. Avoid using harsh cleaning
-            products without checking whether they are
-            suitable for the material.
+            instructions. Avoid harsh cleaning products
+            without checking their suitability.
         </p>
     </article>
 
-    <article>
-        <h2>3. Tips for Shopping for Clothes Online</h2>
+    <article class="journal-article">
+        <h2>3. Smart Tips for Shopping for Clothes Online</h2>
 
         <p>
             Shopping online is convenient, but checking
@@ -124,7 +254,7 @@
             make better purchasing decisions.
         </p>
 
-        <h3>Check the product description</h3>
+        <h3>Check product descriptions</h3>
         <p>
             Read the description to understand the
             material, available colours, design and
@@ -139,33 +269,77 @@
             fits you comfortably.
         </p>
 
-        <h3>Confirm delivery details</h3>
+        <h3>Confirm delivery arrangements</h3>
         <p>
             Before placing an order, confirm the price,
             delivery arrangements and any additional
             charges with the seller.
         </p>
+
+        <h3>Ask questions before ordering</h3>
+        <p>
+            Contact the store when important product
+            details are unclear. Confirm availability
+            and other important information before
+            completing your purchase.
+        </p>
     </article>
 
-    <article>
-        <h2>Explore JD SHOP</h2>
+    <article class="journal-article">
+        <h2>4. Simple Ways to Put Together Everyday Outfits</h2>
+
         <p>
-            Ready to explore our collection?
-            Visit JD SHOP to discover available fashion
-            products and place an order.
+            Putting together an everyday outfit does not
+            have to be complicated. A few simple choices
+            can help create a comfortable and coordinated look.
         </p>
-        <a href="index.html#shop">Explore Our Collection →</a>
+
+        <h3>Think about the occasion</h3>
+        <p>
+            Consider where you are going and what activities
+            you will be doing. Choose clothing that is
+            suitable for the setting.
+        </p>
+
+        <h3>Balance your outfit</h3>
+        <p>
+            Try combining simple pieces with one item
+            that adds colour, texture or a different
+            design element.
+        </p>
+
+        <h3>Pay attention to accessories</h3>
+        <p>
+            Footwear, bags and accessories can complement
+            an outfit. Choose additions that work with
+            the colours and style of your clothing.
+        </p>
     </article>
+
+    <section class="journal-cta">
+        <h2>Discover JD SHOP</h2>
+        <p>
+            Explore our available collection and discover
+            fashion products for your wardrobe.
+        </p>
+        <a href="index.html#shop">Explore Our Collection</a>
+    </section>
 
 </main>
 
-<footer>
+<footer class="journal-footer">
     <p>© 2026 JD SHOP. All Rights Reserved.</p>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms & Conditions</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="about.html">About Us</a>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+    </div>
 </footer>
+
+</div>
 
 </body>
 </html>
