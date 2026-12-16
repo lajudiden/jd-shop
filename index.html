@@ -5,9 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111111">
-    <title>JD SHOP</title>
+    <meta name="description" content="Discover stylish and affordable fashion at JD SHOP. Explore our collection and shop conveniently online.">
+
+    <meta name="google-site-verification" content="TL7hiXnV2KACI5TTkSSeGm8qgKcR08fBFJptPjJc5J0">
+
+    <title>JD SHOP | Style That Speaks</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
@@ -63,7 +68,8 @@
         <button id="close-product-modal" class="close-modal">×</button>
 
         <img id="modal-image" alt="" hidden>
-        <video id="modal-video" controls playsinline preload="metadata" hidden></video>
+        <video id="modal-video" controls playsinline
+            preload="metadata" hidden></video>
 
         <h2 id="modal-name"></h2>
         <p id="modal-description"></p>
@@ -75,15 +81,29 @@
 
 <section id="cart-section" class="cart-section" hidden>
     <h2>Your Shopping Cart</h2>
+
     <div id="cart-items"></div>
+
     <h3>Total: ₦<span id="cart-total">0</span></h3>
+
     <button onclick="checkout()">Proceed to Checkout</button>
 
     <div id="checkout-form" hidden>
         <h2>Delivery Details</h2>
-        <input id="customer-name" placeholder="Full Name" autocomplete="name">
-        <input id="customer-phone" placeholder="Phone Number" type="tel" autocomplete="tel">
-        <textarea id="customer-address" placeholder="Delivery Address" autocomplete="street-address"></textarea>
+
+        <input id="customer-name"
+            placeholder="Full Name"
+            autocomplete="name">
+
+        <input id="customer-phone"
+            placeholder="Phone Number"
+            type="tel"
+            autocomplete="tel">
+
+        <textarea id="customer-address"
+            placeholder="Delivery Address"
+            autocomplete="street-address"></textarea>
+
         <button onclick="placeOrder()">Place Order</button>
     </div>
 </section>
@@ -93,7 +113,8 @@
     <p>Tell us about your JD SHOP experience.</p>
 
     <form id="review-form">
-        <input id="review-name" placeholder="Your name" required>
+        <input id="review-name"
+            placeholder="Your name" required>
 
         <select id="review-product" required>
             <option value="">Choose a product</option>
@@ -108,7 +129,9 @@
             <option value="1">⭐ Poor</option>
         </select>
 
-        <textarea id="review-text" placeholder="Write your review..." required></textarea>
+        <textarea id="review-text"
+            placeholder="Write your review..." required></textarea>
+
         <button type="submit">Submit Review</button>
     </form>
 
@@ -118,15 +141,19 @@
 <section class="about" id="about">
     <h2>About JD SHOP</h2>
     <p>Your destination for stylish and affordable fashion.</p>
+    <a href="about.html">Learn More About Us</a>
 </section>
 
 <footer>
     <p>© 2026 JD SHOP. All Rights Reserved.</p>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms & Conditions</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="about.html">About Us</a>
-    <a href="style-journal.html">Style Journal</a>
+
+    <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="style-journal.html">Style Journal</a>
+    </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
